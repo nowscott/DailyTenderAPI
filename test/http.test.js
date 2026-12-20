@@ -13,6 +13,7 @@ test("message route renders a historical quote when Iciba is unavailable", async
   globalThis.fetch = async () => { throw new Error("network failed"); };
   try {
     const response = await runMessageRoute(JSON.stringify({
+      fancyText: false,
       date: nextDate.toISOString().slice(0, 10),
       loveStart: "2022-05-20",
       people: [

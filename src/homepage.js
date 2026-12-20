@@ -400,6 +400,7 @@ const samplePayload = {
   rainProbability: "35",
   loveStart: "2022-05-20",
   to: "小鹿",
+  fancyText: true,
   closingText: "今天也要记得好好吃饭哦！",
   people: [
     { name: "小鹿", birthday: "08-16", emoji: "🦌" },
@@ -667,6 +668,7 @@ export function renderHomePage() {
                       <tr><td><code>people[].calendar</code></td><td>农历生日传 lunar；不传就是公历。</td></tr>
                       <tr><td><code>people[].emoji</code></td><td>每个人生日倒计时行前面的 emoji。</td></tr>
                       <tr><td><code>to</code></td><td>第一行问候称呼，例如 小鹿。</td></tr>
+                      <tr><td><code>fancyText</code></td><td>默认开启花体英文和粗体数字，仅影响 message。传 false 关闭。</td></tr>
                       <tr><td><code>closingText</code></td><td>每日提醒文案，例如 今天也要记得好好吃饭哦！</td></tr>
                     </tbody>
                   </table>
@@ -694,17 +696,17 @@ export function renderHomePage() {
             </div>
             <div class="col-lg-7">
               <div class="soft-card p-4 message-preview">🌞早安吖小鹿
-📆2026年06月23日 星期二
+📆𝟐𝟎𝟐𝟔年𝟎𝟔月𝟐𝟑日 星期二
 🏡城市：杭州市
 🌤️天气：晴间多云
-🫠体感温度：29°C
-☔️降雨概率：35%
-💖今天是我们恋爱的第1495天
-🦌距离小鹿生日还有54天
-🌙距离星河生日还有95天
+🫠体感温度：𝟐𝟗°𝓒
+☔️降雨概率：𝟑𝟓%
+💖今天是我们恋爱的第𝟏𝟒𝟗𝟓天
+🦌距离小鹿生日还有𝟓𝟒天
+🌙距离星河生日还有𝟗𝟓天
 🥰今天也要记得好好吃饭哦！
 
-You needn't be born radiant, but you can keep shining.
+𝓨𝓸𝓾 𝓷𝓮𝓮𝓭𝓷'𝓽 𝓫𝓮 𝓫𝓸𝓻𝓷 𝓻𝓪𝓭𝓲𝓪𝓷𝓽, 𝓫𝓾𝓽 𝔂𝓸𝓾 𝓬𝓪𝓷 𝓴𝓮𝓮𝓹 𝓼𝓱𝓲𝓷𝓲𝓷𝓰.
 你不必天生闪耀，但可以持续发光。</div>
             </div>
           </div>

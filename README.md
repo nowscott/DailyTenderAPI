@@ -27,17 +27,17 @@ DailyTenderAPI 的边界很简单：快捷指令采集事实，接口生成消�
 
 ```text
 🌞早安吖小鹿
-📆2026年06月23日 星期二
+📆𝟐𝟎𝟐𝟔年𝟎𝟔月𝟐𝟑日 星期二
 🏡城市：杭州市
 🌤️天气：晴间多云
-🫠体感温度：29°C
-☔️降雨概率：35%
-💖今天是我们恋爱的第1495天
-🦌距离小鹿生日还有54天
-🌙距离星河生日还有95天
+🫠体感温度：𝟐𝟗°𝓒
+☔️降雨概率：𝟑𝟓%
+💖今天是我们恋爱的第𝟏𝟒𝟗𝟓天
+🦌距离小鹿生日还有𝟓𝟒天
+🌙距离星河生日还有𝟗𝟓天
 🥰今天也要记得好好吃饭哦！
 
-May the day treat you kindly, and may you treat yourself kindly too.
+𝓜𝓪𝔂 𝓽𝓱𝓮 𝓭𝓪𝔂 𝓽𝓻𝓮𝓪𝓽 𝔂𝓸𝓾 𝓴𝓲𝓷𝓭𝓵𝔂, 𝓪𝓷𝓭 𝓶𝓪𝔂 𝔂𝓸𝓾 𝓽𝓻𝓮𝓪𝓽 𝔂𝓸𝓾𝓻𝓼𝓮𝓵𝓯 𝓴𝓲𝓷𝓭𝓵𝔂 𝓽𝓸𝓸.
 愿今天善待你，也愿你同样善待自己。
 ```
 
@@ -178,6 +178,7 @@ curl -X POST "http://localhost:3000/api/message" \
 | `loveCountRule` | 否 | `exclusive` / `inclusive` | 默认 `exclusive`，即日期差；传 `inclusive` 会包含开始当天。 |
 | `to` | 否 | 文本 | 顶部问候称呼，默认第一个人的 `name`。 |
 | `greetingText` | 否 | 文本 | 顶部问候文字，默认 `早安吖`。 |
+| `fancyText` | 否 | 布尔 | 默认开启，仅将 `message` 中的英文字母和数字转为花体字母和粗体数字。传 `false` 保留原文。 |
 | `closingText` | 否 | 文本 | 结尾提醒文案。 |
 | `emojis` | 否 | 对象 | 覆盖问候、日期、城市、天气、恋爱天数等行的 emoji。 |
 | `people` | 是 | 数组或对象 | 推荐传正好两个人；也支持 `people.person1` / `people.person2`。 |
