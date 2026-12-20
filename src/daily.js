@@ -201,6 +201,7 @@ export function buildMessagePayload(body = {}, options = {}) {
     rainProbability: formatRainProbability(normalizeOptionalText(body.rainProbability, "rainProbability"))
   };
   const messageOptions = {
+    fancyText: normalizeBoolean(body.fancyText, "fancyText", true),
     greetingText: normalizeOptionalText(body.greetingText, "greetingText") || "早安吖",
     to: normalizeOptionalText(body.to, "to") || decoratedPeople[0].name,
     closingText: normalizeOptionalText(body.closingText, "closingText") || "今天也要记得好好吃饭哦！",
@@ -350,7 +351,16 @@ function renderMessage(daily, context, options) {
   lines.push(daily.quote.en);
   lines.push(daily.quote.zh);
 
-  return lines.join("\n");
+  const message = lines.join("\n");
+  if (!options.fancyText) return message;
+
+  // Unicode mathematical bold script letters and bold digits.
+  return message.replace(/[A-Za-z0-9]/g, (char) => {
+    const code = char.charCodeAt(0);
+    if (char >= "a") return String.fromCodePoint(0x1d4ea + code - 97);
+    if (char >= "A") return String.fromCodePoint(0x1d4d0 + code - 65);
+    return String.fromCodePoint(0x1d7ce + code - 48);
+  });
 }
 
 function resolveCity(body) {
@@ -508,7 +518,7 @@ function normalizeBirthday(value, fieldName, calendarHint, leapMonthHint) {
   }
 
   const calendar = normalizeBirthdayCalendar(calendarValue, `${fieldName}.calendar`);
-  const leapMonth = normalizeBirthdayLeapMonth(leapMonthValue, `${fieldName}.leapMonth`);
+  const leapMonth = normalizeBoolean(leapMonthValue, `${fieldName}.leapMonth`);
   if (leapMonth && calendar !== "lunar") {
     throw new DailyTenderError(`${fieldName}.leapMonth only applies to lunar birthdays.`, {
       field: `${fieldName}.leapMonth`
@@ -555,9 +565,9 @@ function normalizeBirthdayCalendar(value, fieldName) {
   throw new DailyTenderError(`${fieldName} must be lunar when provided.`, { field: fieldName });
 }
 
-function normalizeBirthdayLeapMonth(value, fieldName) {
+function normalizeBoolean(value, fieldName, defaultValue = false) {
   if (value === undefined || value === null || value === "") {
-    return false;
+    return defaultValue;
   }
 
   if (typeof value === "boolean") {

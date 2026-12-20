@@ -122,6 +122,7 @@ test("rejects missing names because names are part of the request contract", () 
 test("builds a full message from shortcut JSON input", () => {
   const payload = buildMessagePayload(
     {
+      fancyText: false,
       date: "2026-06-23",
       week: "星期二",
       city: "杭州",
@@ -161,6 +162,7 @@ test("builds a full message from shortcut JSON input", () => {
 test("renders lunar birthday messages from people calendar fields", () => {
   const payload = buildMessagePayload(
     {
+      fancyText: false,
       date: "2026-09-26",
       loveStart: "2026-01-01",
       people: [
@@ -187,6 +189,7 @@ test("renders lunar birthday messages from people calendar fields", () => {
 test("renders the final send-ready morning message template", () => {
   const payload = buildMessagePayload(
     {
+      fancyText: false,
       date: "2026-06-23",
       week: "星期二",
       location: "中国\n浙江省\n杭州市 西湖区\n文三路",
@@ -234,6 +237,7 @@ test("renders the final send-ready morning message template", () => {
 test("rounds decimal rain probability values before rendering", () => {
   const payload = buildMessagePayload(
     {
+      fancyText: false,
       date: "2026-06-24",
       week: "星期三",
       location: "中国\n广东省\n广州市 番禺区\n丽景园大街",
@@ -317,6 +321,7 @@ test("extracts a city from compact province-city-district text", () => {
 test("uses temperature as the feels-like fallback in the final message", () => {
   const payload = buildMessagePayload(
     {
+      fancyText: false,
       date: "2026-06-23",
       city: "杭州",
       weather: "多云",
@@ -445,4 +450,24 @@ test("rejects explicit solar calendar values because solar is the default", () =
       }),
     DailyTenderError
   );
+});
+
+test("styles only the final message by default", () => {
+  const input = {
+    date: "2026-06-23",
+    loveStart: "2022-05-20",
+    people: [
+      { name: "Az09", birthday: "08-16" },
+      { name: "小鹿", birthday: "11-03" }
+    ],
+    quote: { en: "Za!", zh: "你好！" }
+  };
+  const payload = buildMessagePayload(input);
+  assert.ok(payload.message.includes("早安吖𝓐𝔃𝟎𝟗"));
+  assert.ok(payload.message.includes("📆𝟐𝟎𝟐𝟔年"));
+  assert.ok(payload.message.endsWith("𝓩𝓪!\n你好！"));
+  assert.equal(payload.quote.en, "Za!");
+  assert.equal(payload.messageOptions.to, "Az09");
+  assert.equal(buildMessagePayload({ ...input, fancyText: true }).message, payload.message);
+  assert.throws(() => buildMessagePayload({ ...input, fancyText: "bad" }), /fancyText must be a boolean/);
 });

@@ -2,6 +2,12 @@
 
 All notable changes to DailyTenderAPI are documented in this file.
 
+## [0.3.0] - 2026-12-20
+
+### Added
+
+- Added the optional `fancyText` setting to POST /api/message. English letters and digits in the final message are styled by default, including for existing requests. Set it to `false` to keep plain text. Structured fields retain their original text.
+
 ## [0.2.9] - 2026-06-25
 
 ### Changed
